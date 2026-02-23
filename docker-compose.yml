@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+
+  db:
+    image: mysql:8
+    container_name: docker_project_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: logindb
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3306:3306"
+
+  backend:
+    build: ./backend
+    container_name: docker_project_backend
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    container_name: docker_project_frontend
+    restart: always
+    ports:
+      - "80:80"

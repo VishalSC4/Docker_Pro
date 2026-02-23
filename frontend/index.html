@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<style>
+body{
+background:#0f2027;
+background:linear-gradient(to right,#2c5364,#203a43,#0f2027);
+font-family:Arial;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:#111;
+padding:30px;
+border-radius:10px;
+width:300px;
+text-align:center;
+}
+
+input,button{
+width:90%;
+padding:10px;
+margin:10px;
+border-radius:5px;
+border:none;
+}
+
+button{
+background:#00c6ff;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Login</h2>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="send()">Login</button>
+<p id="msg"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

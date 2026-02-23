@@ -1,0 +1,43 @@
+sudo yum update -y
+
+sudo yum install docker -y
+
+sudo systemctl start docker
+sudo systemctl enable docker
+
+sudo usermod -aG docker ec2-user
+exit
+
+sudo yum install -y libxcrypt-compat
+
+sudo curl -L https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
+
+sudo chmod +x /usr/local/bin/docker-compose
+
+docker-compose version
+
+mkdir login-docker-project
+cd login-docker-project
+
+mkdir backend frontend db
+
+nano docker-compose.yml
+
+cd ~/login-docker-project
+
+docker-compose down
+
+docker-compose build
+
+docker-compose up -d
+
+docker ps
+
+curl -X POST http://localhost:5000/login \
+-H "Content-Type: application/json" \
+-d '{"username":"vishal","password":"123"}'
+
+docker exec -it docker_project_db mysql -uroot -proot
+
+USE logindb;
+SELECT * FROM users;
